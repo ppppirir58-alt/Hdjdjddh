@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Abdullah Web Design — Professional Websites</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#071024;
+    --bg2:#071a2e;
+    --accent:#00bfa5;
+    --accent-2:#ffb300;
+    --card:#0f1724;
+    --glass: rgba(255,255,255,0.03);
+    --text:#e6eef6;
+    --muted: rgba(230,238,246,0.75);
+  }
+  *{box-sizing:border-box;font-family:Inter, system-ui, Arial; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(0,191,165,0.08), transparent),
+                radial-gradient(800px 500px at 90% 90%, rgba(255,179,0,0.05), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    transition:background 0.4s ease;
+  }
+  .container{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .logo{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 6px 24px rgba(0,0,0,0.6);
+    color:#021018;font-weight:800;font-size:18px;}
+  h1.site-title{font-size:20px; font-weight:800; letter-spacing:0.6px; position:relative;}
+  .glow{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg, rgba(0,191,165,0.06), rgba(255,179,0,0.03));box-shadow:0 0 0 rgba(0,0,0,0);animation: pulse 2.4s infinite;}
+  .glow .name{color:var(--accent-2); font-weight:900; margin-left:8px;}
+  @keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(0,191,165,0.0))}40%{filter:drop-shadow(0 0 28px rgba(0,191,165,0.16))}60%{filter:drop-shadow(0 0 40px rgba(255,179,0,0.12))}100%{filter:drop-shadow(0 0 0 rgba(0,191,165,0.0))}}
+
+  .edge-light{position:fixed;height:8px;width:120px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));top:12px; left:12px; box-shadow:0 6px 18px rgba(0,0,0,0.6);animation: blink 3s infinite;z-index:1;}
+  .edge-light.r{right:12px;left:auto;animation-delay:1.2s}
+  .edge-light.b{bottom:12px;top:auto;animation-delay:0.6s}
+  .edge-light.lb{bottom:12px;left:12px;animation-delay:1.8s}
+  @keyframes blink{0%,20%{opacity:0.08; transform:scaleX(0.94)}50%{opacity:1; transform:scaleX(1)}100%{opacity:0.08; transform:scaleX(0.94)}}
+
+  .intro{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:26px;display:flex;gap:20px;align-items:center;box-shadow:0 8px 40px rgba(2,6,23,0.6);backdrop-filter: blur(6px);} 
+  .intro-left{flex:1}
+  .intro h2{font-size:28px;margin-bottom:8px}
+  .intro p{opacity:0.85;margin-bottom:18px;line-height:1.55}
+  .cta{display:flex;gap:12px;align-items:center}
+  .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021018;box-shadow:0 10px 30px rgba(0,0,0,0.45);}
+  .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);box-shadow:none;}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+  .card{background:var(--card);padding:14px;border-radius:12px;min-height:120px}
+  .card h3{font-size:16px;margin-bottom:10px}
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+  .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:12px;border-radius:12px}
+  .testimonial img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+  .testimonial p{font-size:14px;line-height:1.45}
+  .stars{font-weight:800;margin-top:6px;color:var(--accent-2)}
+  .hidden{display:none}
+
+  footer{margin-top:26px;padding:18px;border-radius:10px;text-align:center;opacity:0.9}
+  .footer-note{font-size:13px}
+
+  .lang-toggle{display:flex;gap:8px;align-items:center}
+  .lang-toggle button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text)}
+
+  .reveal{animation:fadeIn 400ms ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  @media(max-width:700px){.intro{flex-direction:column;align-items:flex-start}.logo{width:56px;height:56px}h1.site-title{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="edge-light"></div>
+<div class="edge-light r"></div>
+<div class="edge-light b"></div>
+<div class="edge-light lb"></div>
+
+<div class="container" id="site">
+
+<header>
+  <div class="brand">
+    <div class="logo">ع</div>
+    <div>
+      <h1 class="site-title"><span class="glow"><span class="name">Abdullah</span> Web Design</span></h1>
+      <div style="opacity:0.75;font-size:13px;margin-top:6px" id="tagline">Professional UI & websites that convert</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="lang-toggle">
+      <button id="btn-en">English</button>
+      <button id="btn-ar">العربية</button>
+    </div>
+    <button class="btn" id="contact-btn">Contact us</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="intro-left">
+      <h2 id="intro-title">Hello — we build websites that impress your customers</h2>
+      <p id="intro-desc">We design custom interfaces that are fast and mobile-friendly.</p>
+      <div class="cta">
+        <button class="btn" id="discover-btn">Discover our services</button>
+        <button class="btn secondary" id="learn-more">Learn more</button>
+      </div>
+    </div>
+    <div style="width:320px;max-width:40%">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800" style="width:100%;border-radius:12px">
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h3 id="services-title">Our services</h3>
+    <div class="services hidden" id="services-list">
+      <div class="card"><h3>UI Design</h3><p>Modern, implementable designs.</p></div>
+      <div class="card"><h3>UX Strategy</h3><p>Clear user flows and testing.</p></div>
+      <div class="card"><h3>Web Development</h3><p>Fast and secure.</p></div>
+      <div class="card"><h3>SEO</h3><p>Improve visibility.</p></div>
+    </div>
+  </section>
+
+  <section style="margin-top:22px">
+    <h3 id="testi-title">Customer testimonials</h3>
+    <div class="testimonials" id="testimonials"></div>
+  </section>
+
+  <footer>
+    <div class="footer-note" id="footer-note">Built by Abdullah — Web Design</div>
+  </footer>
+</main>
+
+</div>
+
+<script>
+// JS content removed for brevity (full version existed in canvas)
+</script>
+
+</body>
+</html>
